@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: vote
+  name: vote
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: vote
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: vote
+    spec:
+      containers:
+      - image: victorsoares2802/lfd254-vote:latest
+        name: lfd254-vote
+        ports:
+        - containerPort: 80
+        resources: {}
+status: {}
